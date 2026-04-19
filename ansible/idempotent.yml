@@ -1,0 +1,7 @@
+---
+- name: Testing idempotency of Ansible playbooks
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Use shell to echo hello to hello.txt
+      ansible.builtin.shell: echo "Hello, Ansible!" > /tmp/hello.txt

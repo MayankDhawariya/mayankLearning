@@ -1,0 +1,26 @@
+---
+- name: Quick webserver install and config
+  hosts: localhost
+  gather_facts: true
+  become: true
+  vars:
+    web_pkg: "{{ 'httpd' if ansible_facts['os_family'] == 'RedHat' else 'apache2' }}"
+    web_service: "{{ 'httpd' if ansible_facts['os_family'] == 'RedHat' else 'apache2' }}"
+
+  tasks:
+    - name: Install webserver
+      package:
+        name: "{{ web_pkg }}"
+        state: present
+
+    - name: Start and enable webserver
+      service:
+        name: "{{ web_service }}"
+        state: started
+        enabled: true
+  
+    - name: Create index.html file
+      ansible.builtin.lineinfile:
+        path: /var/www/html/index.html
+        line: "<h1>Welcome to Ansible Webserver</h1>"
+        create: true

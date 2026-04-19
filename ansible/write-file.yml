@@ -1,0 +1,10 @@
+- name: Write file on localhost
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Write file test.txt to tmp directory
+      ansible.builtin.lineinfile:
+        path: /tmp/myfile.txt
+        line: "This is the content of the file. Quick test"
+        create: true
